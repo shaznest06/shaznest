@@ -9,6 +9,7 @@ import { ReviewGallery } from "../components/ReviewGallery.js";
 import { Checkout } from "../components/Checkout.js";
 import { AdminPortal } from "../components/AdminPortal.js";
 import { AIChatbot } from "../components/AIChatbot.js";
+import { Showroom } from "../components/Showroom.js";
 
 mountCartDrawer();
 document.getElementById("tracking-root").append(OrderTracking());
