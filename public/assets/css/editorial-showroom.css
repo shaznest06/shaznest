@@ -1,0 +1,112 @@
+/* ShaZ Nest editorial storefront — scoped to the public storefront. */
+:root {
+  --sn-editorial-ink: #30212c;
+  --sn-editorial-plum: #4b293f;
+  --sn-editorial-ivory: #f8f6f1;
+  --sn-editorial-paper: #fffefa;
+  --sn-editorial-muted: #827a78;
+  --sn-editorial-gold: #a58b5d;
+  --sn-editorial-line: rgba(57, 42, 48, .15);
+}
+body.sn-editorial-theme { background: var(--sn-editorial-ivory); color: var(--sn-editorial-ink); }
+body.sn-editorial-theme .site-header { background: rgba(248,246,241,.96); border-bottom: 1px solid var(--sn-editorial-line); }
+body.sn-editorial-theme .site-header__inner { min-height: 76px; }
+body.sn-editorial-theme .wordmark { color: var(--sn-editorial-plum); letter-spacing: .02em; }
+body.sn-editorial-theme .site-nav a, body.sn-editorial-theme .cart-btn { color: var(--sn-editorial-ink); }
+body.sn-editorial-theme .site-footer { background: #332632; color: #f8f6f1; }
+.sn-editorial { width: min(1440px, 100% - 64px); margin: 0 auto; padding: clamp(44px, 6vw, 86px) 0 80px; color: var(--sn-editorial-ink); }
+.sn-editorial *, .sn-editorial *::before, .sn-editorial *::after { box-sizing: border-box; }
+.sn-editorial button { font: inherit; }
+.sn-editorial__intro { max-width: 720px; margin: 0 auto clamp(36px, 5vw, 66px); text-align: center; }
+.sn-editorial__eyebrow, .sn-editorial__category { margin: 0; color: var(--sn-editorial-gold); font: 500 .66rem/1.5 Jost, sans-serif; letter-spacing: .2em; text-transform: uppercase; }
+.sn-editorial__headline { margin: 18px 0 14px; color: var(--sn-editorial-plum); font: 400 clamp(2.4rem, 5.2vw, 5rem)/1.05 "Bodoni Moda", Georgia, serif; letter-spacing: -.035em; }
+.sn-editorial__headline em { font-weight: 400; }
+.sn-editorial__subhead { max-width: 470px; margin: 0 auto; color: var(--sn-editorial-muted); font: 400 .95rem/1.8 Jost, sans-serif; }
+.sn-editorial__toolbar { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 15px 0; border-top: 1px solid var(--sn-editorial-line); border-bottom: 1px solid var(--sn-editorial-line); }
+.sn-editorial__filters { display: flex; flex-wrap: wrap; gap: 8px; }
+.sn-editorial__filters button { min-height: 38px; padding: 8px 16px; border: 1px solid transparent; background: transparent; color: var(--sn-editorial-muted); font: 500 .69rem Jost, sans-serif; letter-spacing: .08em; text-transform: uppercase; cursor: pointer; }
+.sn-editorial__filters button[aria-pressed="true"] { border-color: var(--sn-editorial-plum); color: var(--sn-editorial-plum); }
+.sn-editorial__count { margin: 0; color: var(--sn-editorial-muted); font: 500 .65rem Jost, sans-serif; letter-spacing: .12em; }
+.sn-editorial__feature { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(310px, .8fr); align-items: center; gap: clamp(36px, 7vw, 108px); padding: clamp(34px, 5vw, 68px) 0 clamp(54px, 7vw, 90px); }
+.sn-editorial__gallery { display: grid; grid-template-columns: 68px minmax(0, 1fr); gap: 18px; min-width: 0; }
+.sn-editorial__thumbs { display: flex; flex-direction: column; gap: 12px; max-height: 590px; overflow-y: auto; scrollbar-width: thin; }
+.sn-editorial__thumb { width: 68px; height: 82px; flex: 0 0 auto; padding: 5px; border: 1px solid transparent; background: #f0ede6; cursor: pointer; }
+.sn-editorial__thumb[aria-pressed="true"] { border-color: var(--sn-editorial-gold); }
+.sn-editorial__thumb img { width: 100%; height: 100%; object-fit: contain; }
+.sn-editorial__hero-media { position: relative; display: grid; place-items: center; min-width: 0; min-height: 440px; height: min(62vw, 650px); max-height: 680px; overflow: hidden; background: #f1eee8; }
+.sn-editorial__hero-image { display: block; width: 100%; height: 100%; object-fit: contain; padding: clamp(16px, 3vw, 42px); }
+.sn-editorial__image-placeholder { color: var(--sn-editorial-gold); font: 400 2.5rem "Bodoni Moda", Georgia, serif; }
+.sn-editorial__image-index { position: absolute; right: 18px; bottom: 16px; color: var(--sn-editorial-muted); font: 500 .65rem Jost, sans-serif; letter-spacing: .12em; }
+.sn-editorial__details { min-width: 0; padding: 12px 0; }
+.sn-editorial__product-name { margin: 14px 0 10px; color: var(--sn-editorial-plum); font: 400 clamp(2.2rem, 4vw, 3.7rem)/1.08 "Bodoni Moda", Georgia, serif; overflow-wrap: anywhere; }
+.sn-editorial__price { margin: 0; color: var(--sn-editorial-ink); font: 500 1rem Jost, sans-serif; }
+.sn-editorial__description { max-width: 460px; margin: 22px 0; color: var(--sn-editorial-muted); font: 400 .9rem/1.9 Jost, sans-serif; white-space: pre-line; }
+.sn-editorial__field-label { margin: 0 0 12px; color: var(--sn-editorial-muted); font: 500 .64rem Jost, sans-serif; letter-spacing: .15em; }
+.sn-editorial__colours { display: flex; flex-wrap: wrap; gap: 12px; }
+.sn-editorial__swatch { display: inline-flex; align-items: center; gap: 7px; padding: 4px 8px 4px 4px; border: 1px solid transparent; background: transparent; color: var(--sn-editorial-ink); cursor: pointer; }
+.sn-editorial__swatch[aria-pressed="true"] { border-color: var(--sn-editorial-gold); }
+.sn-editorial__swatch span { width: 20px; height: 20px; border: 1px solid rgba(0,0,0,.14); border-radius: 50%; background: #e7e1d8; }
+.sn-editorial__swatch span.is-unavailable { background: linear-gradient(135deg,#ddd 48%,#999 49%,#999 52%,#ddd 53%); }
+.sn-editorial__swatch small { font: 400 .72rem Jost, sans-serif; }
+.sn-editorial__stock { margin: 20px 0 14px; color: var(--sn-editorial-gold); font: 500 .65rem Jost, sans-serif; letter-spacing: .13em; }
+.sn-editorial__add { width: 100%; min-height: 54px; padding: 14px 22px; border: 1px solid var(--sn-editorial-plum); background: var(--sn-editorial-plum); color: #fffefa; font: 500 .7rem Jost, sans-serif; letter-spacing: .16em; cursor: pointer; transition: background .2s ease, color .2s ease; }
+.sn-editorial__add:hover:not(:disabled) { background: transparent; color: var(--sn-editorial-plum); }
+.sn-editorial__add:disabled { opacity: .45; cursor: not-allowed; }
+.sn-editorial__note { margin: 12px 0 30px; color: var(--sn-editorial-muted); font: italic .75rem "Bodoni Moda", Georgia, serif; }
+.sn-editorial__product-nav { display: flex; justify-content: space-between; gap: 15px; padding-top: 18px; border-top: 1px solid var(--sn-editorial-line); }
+.sn-editorial__product-nav button { padding: 8px 0; border: 0; background: transparent; color: var(--sn-editorial-plum); font: 500 .65rem Jost, sans-serif; letter-spacing: .12em; cursor: pointer; }
+.sn-editorial__product-nav button:disabled { opacity: .25; cursor: default; }
+.sn-editorial__more-head { display: flex; align-items: end; justify-content: space-between; gap: 20px; padding: 28px 0 20px; border-top: 1px solid var(--sn-editorial-line); }
+.sn-editorial__more-head h2 { margin: 7px 0 0; color: var(--sn-editorial-plum); font: 400 clamp(1.7rem, 3vw, 2.5rem) "Bodoni Moda", Georgia, serif; }
+.sn-editorial__more-head > p { margin: 0 0 5px; color: var(--sn-editorial-muted); font: 400 .78rem Jost, sans-serif; }
+.sn-editorial__products { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+.sn-editorial__product-tile { display: flex; min-width: 0; flex-direction: column; align-items: flex-start; padding: 0 0 12px; border: 1px solid transparent; background: transparent; text-align: left; cursor: pointer; }
+.sn-editorial__product-tile[aria-pressed="true"] { border-color: var(--sn-editorial-gold); }
+.sn-editorial__tile-image { display: grid; place-items: center; width: 100%; aspect-ratio: 4/5; overflow: hidden; background: #f1eee8; }
+.sn-editorial__tile-image img { width: 100%; height: 100%; padding: 12px; object-fit: contain; transition: transform .35s ease; }
+.sn-editorial__product-tile:hover .sn-editorial__tile-image img { transform: scale(1.035); }
+.sn-editorial__tile-placeholder { color: var(--sn-editorial-gold); font: 400 2rem "Bodoni Moda", Georgia, serif; }
+.sn-editorial__tile-category { margin: 13px 12px 4px; color: var(--sn-editorial-gold); font: 500 .58rem Jost, sans-serif; letter-spacing: .14em; }
+.sn-editorial__tile-name { margin: 0 12px; color: var(--sn-editorial-plum); font: 400 1rem "Bodoni Moda", Georgia, serif; }
+.sn-editorial__tile-price { margin: 5px 12px 0; color: var(--sn-editorial-muted); font: 400 .75rem Jost, sans-serif; }
+.sn-editorial__empty, .sn-editorial__error { padding: 45px 15px; color: var(--sn-editorial-muted); text-align: center; font: 400 .9rem/1.8 Jost, sans-serif; }
+.sn-editorial [hidden] { display: none !important; }
+@media (max-width: 900px) {
+  .sn-editorial { width: min(100% - 40px, 720px); }
+  .sn-editorial__feature { grid-template-columns: minmax(0, 1fr) minmax(260px, .85fr); gap: 28px; }
+  .sn-editorial__gallery { grid-template-columns: 54px minmax(0,1fr); gap: 10px; }
+  .sn-editorial__thumb { width: 54px; height: 68px; }
+  .sn-editorial__hero-media { min-height: 360px; height: 55vw; }
+  .sn-editorial__products { grid-template-columns: repeat(3,minmax(0,1fr)); }
+}
+@media (max-width: 650px) {
+  .sn-editorial { width: calc(100% - 32px); padding: 38px 0 56px; }
+  .sn-editorial__intro { margin-bottom: 30px; }
+  .sn-editorial__headline { font-size: clamp(2.35rem, 10vw, 3.6rem); }
+  .sn-editorial__subhead { max-width: 320px; font-size: .85rem; }
+  .sn-editorial__toolbar { align-items: flex-start; flex-direction: column; gap: 7px; padding: 12px 0; }
+  .sn-editorial__filters { width: 100%; gap: 3px; }
+  .sn-editorial__filters button { flex: 1; padding-inline: 6px; font-size: .62rem; }
+  .sn-editorial__feature { display: flex; flex-direction: column; align-items: stretch; gap: 24px; padding: 25px 0 46px; }
+  .sn-editorial__gallery { display: flex; flex-direction: column-reverse; gap: 10px; }
+  .sn-editorial__hero-media { width: 100%; min-height: 0; height: min(112vw, 510px); max-height: 510px; }
+  .sn-editorial__hero-image { padding: 18px; }
+  .sn-editorial__thumbs { flex-direction: row; max-height: none; overflow-x: auto; overflow-y: hidden; padding-bottom: 3px; }
+  .sn-editorial__thumb { width: 62px; height: 72px; }
+  .sn-editorial__details { padding: 0 2px; }
+  .sn-editorial__product-name { margin-top: 8px; font-size: clamp(2rem, 9vw, 2.8rem); }
+  .sn-editorial__description { margin: 14px 0 20px; }
+  .sn-editorial__note { margin-bottom: 18px; }
+  .sn-editorial__more-head { align-items: flex-start; flex-direction: column; gap: 5px; }
+  .sn-editorial__products { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+  .sn-editorial__tile-category { margin: 10px 8px 4px; }
+  .sn-editorial__tile-name, .sn-editorial__tile-price { margin-left: 8px; margin-right: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sn-editorial *, .sn-editorial *::before, .sn-editorial *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+
+/* The editorial collection replaces the previous duplicate category and product-grid blocks. */
+body.sn-editorial-theme #view-home > .container.section[aria-labelledby="categories-title"],
+body.sn-editorial-theme #view-home > .container.section#featured,
+body.sn-editorial-theme #view-home > .container.section#shop { display: none !important; }
