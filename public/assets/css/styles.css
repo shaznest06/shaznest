@@ -1333,3 +1333,233 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--c
     padding: 0.55rem 1.25rem !important;
   }
 }
+
+
+/* ==========================================
+   SHAZ NEST — PREMIUM EDITORIAL HOMEPAGE
+   ========================================== */
+
+:root {
+  --sn-plum: #321d2d;
+  --sn-plum-deep: #21131f;
+  --sn-champagne: #eee5d7;
+  --sn-gold: #b69a68;
+  --sn-cream: #f8f5ef;
+}
+
+/* Editorial hero */
+.sn-editorial-hero {
+  display: grid;
+  grid-template-columns: 1fr 0.9fr;
+  min-height: 620px;
+  background: var(--sn-cream);
+  overflow: hidden;
+}
+
+.sn-editorial-hero__content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: clamp(38px, 8vw, 110px);
+}
+
+.sn-editorial-hero__eyebrow {
+  color: var(--sn-gold);
+  font-size: 0.68rem;
+  letter-spacing: 0.24em;
+  margin-bottom: 30px;
+}
+
+.sn-editorial-hero h1 {
+  color: var(--sn-plum);
+  font-size: clamp(3.2rem, 6vw, 6.5rem);
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+}
+
+.sn-editorial-hero h1 em {
+  color: var(--sn-gold);
+  font-weight: 400;
+}
+
+.sn-editorial-hero__description {
+  max-width: 360px;
+  margin-top: 26px;
+  color: #71645f;
+  font-size: 0.95rem;
+  line-height: 1.9;
+}
+
+.sn-editorial-hero__button {
+  display: inline-flex;
+  align-items: center;
+  gap: 24px;
+  margin-top: 34px;
+  padding: 16px 22px;
+  background: var(--sn-plum);
+  color: #fffaf2;
+  text-decoration: none;
+  font-size: 0.69rem;
+  letter-spacing: 0.14em;
+  transition: background .25s ease;
+}
+
+.sn-editorial-hero__button:hover {
+  background: var(--sn-plum-deep);
+}
+
+.sn-editorial-hero__button span {
+  color: var(--sn-gold);
+  font-size: 1rem;
+}
+
+.sn-editorial-hero__footer {
+  margin-top: 70px;
+  color: #8d8177;
+  font-size: 0.62rem;
+  letter-spacing: 0.2em;
+}
+
+/* Editorial visual panel */
+.sn-editorial-hero__visual {
+  display: grid;
+  place-items: center;
+  min-height: 520px;
+  padding: 38px;
+  background:
+    radial-gradient(
+      ellipse at 50% 40%,
+      #684b5e 0%,
+      #43283d 45%,
+      #261723 100%
+    );
+}
+
+.sn-editorial-hero__frame {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(100%, 440px);
+  aspect-ratio: 4 / 5;
+  border: 1px solid rgba(238, 229, 215, .42);
+  outline: 1px solid rgba(182, 154, 104, .45);
+  outline-offset: 10px;
+}
+
+.sn-editorial-hero__initials {
+  color: var(--sn-champagne);
+  font-family: var(--serif);
+  font-size: clamp(6rem, 15vw, 12rem);
+  font-style: italic;
+  letter-spacing: -.08em;
+}
+
+.sn-editorial-hero__vertical {
+  position: absolute;
+  right: 18px;
+  top: 50%;
+  color: var(--sn-champagne);
+  font-size: .55rem;
+  letter-spacing: .2em;
+  writing-mode: vertical-rl;
+}
+
+.sn-editorial-hero__number {
+  position: absolute;
+  bottom: 18px;
+  left: 20px;
+  color: var(--sn-champagne);
+  font-size: .6rem;
+  letter-spacing: .16em;
+}
+
+/* Premium product collection cards */
+.product-grid {
+  gap: clamp(12px, 2vw, 26px);
+}
+
+.product-card {
+  background: transparent;
+  border: 0;
+}
+
+.product-card__media {
+  overflow: hidden;
+  background: #eee7dc;
+}
+
+.product-card__media img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  transition: transform .55s ease;
+}
+
+.product-card:hover .product-card__media img {
+  transform: scale(1.035);
+}
+
+.product-card__body {
+  padding: 14px 2px;
+}
+
+.product-card__body .eyebrow {
+  font-size: .62rem;
+  letter-spacing: .16em;
+}
+
+.product-card__title {
+  margin-top: 7px;
+  font-size: 1.12rem;
+}
+
+.product-card__title a {
+  color: var(--sn-plum);
+  text-decoration: none;
+}
+
+.product-card__price {
+  margin-top: 8px;
+}
+
+.product-card .btn {
+  margin-top: 12px;
+  min-height: 44px;
+  font-size: .66rem;
+  letter-spacing: .13em;
+}
+
+/* Mobile */
+@media (max-width: 760px) {
+  .sn-editorial-hero {
+    grid-template-columns: 1fr;
+  }
+
+  .sn-editorial-hero__content {
+    padding: 62px 26px 48px;
+  }
+
+  .sn-editorial-hero h1 {
+    font-size: clamp(3.4rem, 14vw, 5.2rem);
+  }
+
+  .sn-editorial-hero__footer {
+    margin-top: 42px;
+  }
+
+  .sn-editorial-hero__visual {
+    min-height: auto;
+    padding: 36px;
+  }
+
+  .sn-editorial-hero__frame {
+    width: min(78%, 330px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .product-card__media img {
+    transition: none;
+  }
+}
