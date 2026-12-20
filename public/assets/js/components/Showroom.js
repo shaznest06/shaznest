@@ -87,6 +87,13 @@ export function Showroom() {
   const ring = $(".sn-future__ring");
   const detail = $(".sn-future__detail");
   const panel = $(".sn-future__panel");
+  const closeButton = detail.querySelector(".sn-future__close");
+  const backdrop = detail.querySelector(".sn-future__backdrop");
+  const previousImageButton = detail.querySelector(".sn-future__image-arrow--prev");
+  const nextImageButton = detail.querySelector(".sn-future__image-arrow--next");
+  // Keep the fixed dialog outside animated route containers; transformed ancestors
+  // otherwise make "fixed" position relative to the page section, not the viewport.
+  document.body.append(detail);
   const empty = $(".sn-future__empty");
   const discover = $(".sn-future__discover");
   const detailImage = $(".sn-future__detail-image");
@@ -192,7 +199,7 @@ export function Showroom() {
     calculateGeometry();
 
     visible.forEach((product, index) => {
-      const media = imageForColour(product, product.availableColours[0]?.name);
+      const media = imageForColour(product, product.availableColours?.[0]?.name);
       const card = html(`
         <button class="sn-future__item" type="button" data-index="${index}"
           aria-pressed="false" aria-label="View ${esc(product.name)}">
@@ -238,7 +245,7 @@ export function Showroom() {
       detailImage.alt = "";
     }
     imageCount.textContent = images.length > 1 ? `${imageIndex + 1} / ${images.length}` : "";
-    root.querySelectorAll(".sn-future__image-arrow").forEach((button) => {
+    detail.querySelectorAll(".sn-future__image-arrow").forEach((button) => {
       button.hidden = images.length < 2;
     });
     detailName.textContent = product.name;
@@ -247,7 +254,7 @@ export function Showroom() {
     detailDescription.textContent = product.description || "";
     coloursNode.replaceChildren();
 
-    if (product.availableColours.length) {
+    if (product.availableColours?.length) {
       const label = document.createElement("p");
       label.className = "sn-future__colour-label";
       label.textContent = "AVAILABLE COLOURS";
@@ -281,10 +288,10 @@ export function Showroom() {
     renderDetail();
     detail.hidden = false;
     detail.setAttribute("aria-hidden", "false");
-    document.body.classList.add("no-scroll");
+    document.documentElement.classList.add("sn-dialog-open");\n    document.body.classList.add("no-scroll");
     requestAnimationFrame(() => {
       detail.classList.add("is-open");
-      $(".sn-future__close").focus();
+      closeButton.focus({ preventScroll: true });
     });
   }
 
@@ -293,7 +300,7 @@ export function Showroom() {
     detailOpen = false;
     detail.classList.remove("is-open");
     detail.setAttribute("aria-hidden", "true");
-    document.body.classList.remove("no-scroll");
+    document.documentElement.classList.remove("sn-dialog-open");\n    document.body.classList.remove("no-scroll");
     window.setTimeout(() => {
       if (!detailOpen) detail.hidden = true;
     }, reducedMotion() ? 0 : 520);
@@ -390,10 +397,10 @@ export function Showroom() {
   });
 
   discover.addEventListener("click", openDetail);
-  $(".sn-future__close").addEventListener("click", closeDetail);
-  $(".sn-future__backdrop").addEventListener("click", closeDetail);
-  $(".sn-future__image-arrow--prev").addEventListener("click", () => changeImage(-1));
-  $(".sn-future__image-arrow--next").addEventListener("click", () => changeImage(1));
+  closeButton.addEventListener("click", closeDetail);
+  backdrop.addEventListener("click", closeDetail);
+  previousImageButton.addEventListener("click", () => changeImage(-1));
+  nextImageButton.addEventListener("click", () => changeImage(1));
   detail.addEventListener("keydown", (event) => {
     if (event.key === "Escape") closeDetail();
     if (event.key === "ArrowLeft") changeImage(-1);
