@@ -1,4 +1,4 @@
-/* ShaZ Nest — base styles. Mobile-first. */
+a/* ShaZ Nest — base styles. Mobile-first. */
 :root {
   --ivory: #f2e9d9;
   --ivory-deep: #e4d8c4;
@@ -2557,12 +2557,8 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--c
   color: var(--rack-plum);
   text-align: center;
   transform:
-    translate3d(
-      0,
-      calc(abs(var(--rack-distance)) * 1px),
-      var(--rack-depth)
-    )
-    scale(var(--rack-scale));
+  translate3d(0, var(--rack-y, 0px), var(--rack-depth))
+  scale(var(--rack-scale));
   opacity: var(--rack-opacity);
   transform-origin: center top;
   transition:
