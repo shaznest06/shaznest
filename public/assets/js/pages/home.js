@@ -12,6 +12,7 @@ import { AIChatbot } from "../components/AIChatbot.js";
 import { Showroom } from "../components/Showroom.js";
 
 mountCartDrawer();
+document.getElementById("showroom-root").replaceChildren(Showroom());
 document.getElementById("tracking-root").append(OrderTracking());
 document.getElementById("view-account").replaceChildren(CustomerPortal());
 document.getElementById("view-reviews").replaceChildren(ReviewGallery());
