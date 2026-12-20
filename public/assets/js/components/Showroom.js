@@ -288,7 +288,8 @@ export function Showroom() {
     renderDetail();
     detail.hidden = false;
     detail.setAttribute("aria-hidden", "false");
-    document.documentElement.classList.add("sn-dialog-open");\n    document.body.classList.add("no-scroll");
+    document.documentElement.classList.add("sn-dialog-open");
+    document.body.classList.add("no-scroll");
     requestAnimationFrame(() => {
       detail.classList.add("is-open");
       closeButton.focus({ preventScroll: true });
@@ -300,7 +301,8 @@ export function Showroom() {
     detailOpen = false;
     detail.classList.remove("is-open");
     detail.setAttribute("aria-hidden", "true");
-    document.documentElement.classList.remove("sn-dialog-open");\n    document.body.classList.remove("no-scroll");
+    document.documentElement.classList.remove("sn-dialog-open");
+    document.body.classList.remove("no-scroll");
     window.setTimeout(() => {
       if (!detailOpen) detail.hidden = true;
     }, reducedMotion() ? 0 : 520);
