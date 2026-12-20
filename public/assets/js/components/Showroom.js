@@ -7,69 +7,94 @@ import { openCart } from "./CartDrawer.js";
 
 export function Showroom() {
   const root = html(`
-    <section class="sn-showroom">
-      <header class="sn-showroom__header">
+    <section class="sn-showroom-v2">
+      <header class="sn-v2__header">
         <p class="eyebrow">THE SHA Z NEST EDIT</p>
         <h2>Discover your <em>signature.</em></h2>
-        <p>Explore our thoughtfully curated collection.</p>
+        <p>Explore pieces, find your favourites.</p>
       </header>
 
-      <nav class="sn-showroom__filters" aria-label="Collection">
-        <button type="button" data-filter="all" aria-pressed="true">All</button>
+      <nav class="sn-v2__filters" aria-label="Filter collection">
+        <button type="button" data-filter="all" aria-pressed="true">All pieces</button>
         <button type="button" data-filter="hijabs" aria-pressed="false">Hijabs</button>
         <button type="button" data-filter="accessories" aria-pressed="false">Accessories</button>
       </nav>
 
-      <div class="sn-showroom__collection">
-        <div class="sn-showroom__rail">
-          <div class="sn-showroom__rail-line"></div>
-          <div class="sn-showroom__items" aria-label="Select a product"></div>
-        </div>
-        <p class="sn-showroom__hint">SELECT A PIECE TO EXPLORE</p>
-      </div>
-
-      <div class="sn-showroom__detail" hidden>
-        <button type="button" class="sn-showroom__back">← BACK TO COLLECTION</button>
-        <div class="sn-showroom__stage">
-          <button type="button" class="sn-showroom__arrow" data-step="-1" aria-label="Previous product">←</button>
-          <div class="sn-showroom__image-wrap">
-            <img class="sn-showroom__main-image" alt="">
+      <div class="sn-v2__stage" aria-live="polite">
+        <div class="sn-v2__visual">
+          <span class="sn-v2__visual-label">SELECTED PIECE</span>
+          <button class="sn-v2__stage-arrow sn-v2__stage-arrow--prev"
+            type="button" data-step="-1" aria-label="Previous product">←</button>
+          <div class="sn-v2__image-frame">
+            <img class="sn-v2__hero-image" alt="">
+            <div class="sn-v2__image-empty" hidden>Image coming soon</div>
           </div>
-          <button type="button" class="sn-showroom__arrow" data-step="1" aria-label="Next product">→</button>
+          <button class="sn-v2__stage-arrow sn-v2__stage-arrow--next"
+            type="button" data-step="1" aria-label="Next product">→</button>
+          <div class="sn-v2__image-count"></div>
         </div>
-        <div class="sn-showroom__info">
-          <p class="eyebrow sn-showroom__category"></p>
-          <h3 class="sn-showroom__name"></h3>
-          <p class="sn-showroom__price"></p>
-          <p class="sn-showroom__description"></p>
-          <div class="sn-showroom__colours"></div>
-          <button type="button" class="btn btn--primary sn-showroom__add">
+
+        <div class="sn-v2__details">
+          <p class="sn-v2__category eyebrow"></p>
+          <h3 class="sn-v2__name">Explore our collection</h3>
+          <p class="sn-v2__price"></p>
+          <p class="sn-v2__description"></p>
+          <div class="sn-v2__colours"></div>
+          <button class="btn btn--primary sn-v2__add" type="button">
             ADD TO CART
           </button>
+          <p class="sn-v2__stock-note"></p>
         </div>
       </div>
+
+      <div class="sn-v2__rail-heading">
+        <span>THE COLLECTION</span>
+        <span class="sn-v2__rail-count"></span>
+      </div>
+
+      <div class="sn-v2__rail-window">
+        <div class="sn-v2__rail"></div>
+      </div>
+      <p class="sn-v2__hint">SELECT A PIECE TO VIEW DETAILS</p>
+      <p class="sn-v2__empty" hidden>New pieces are coming soon.</p>
     </section>
   `);
 
-  const itemsRoot = root.querySelector(".sn-showroom__items");
-  const collection = root.querySelector(".sn-showroom__collection");
-  const detail = root.querySelector(".sn-showroom__detail");
-  const image = root.querySelector(".sn-showroom__main-image");
-  const name = root.querySelector(".sn-showroom__name");
-  const price = root.querySelector(".sn-showroom__price");
-  const description = root.querySelector(".sn-showroom__description");
-  const category = root.querySelector(".sn-showroom__category");
-  const colours = root.querySelector(".sn-showroom__colours");
-  const addButton = root.querySelector(".sn-showroom__add");
+  const rail = root.querySelector(".sn-v2__rail");
+  const stage = root.querySelector(".sn-v2__stage");
+  const heroImage = root.querySelector(".sn-v2__hero-image");
+  const imageEmpty = root.querySelector(".sn-v2__image-empty");
+  const imageCount = root.querySelector(".sn-v2__image-count");
+  const name = root.querySelector(".sn-v2__name");
+  const price = root.querySelector(".sn-v2__price");
+  const description = root.querySelector(".sn-v2__description");
+  const category = root.querySelector(".sn-v2__category");
+  const colours = root.querySelector(".sn-v2__colours");
+  const addButton = root.querySelector(".sn-v2__add");
+  const stockNote = root.querySelector(".sn-v2__stock-note");
+  const empty = root.querySelector(".sn-v2__empty");
 
   let allProducts = [];
   let visibleProducts = [];
-  let selectedProduct = null;
+  let selectedIndex = 0;
   let selectedColour = null;
+  let imageIndex = 0;
   let activeFilter = "all";
 
-  function productImage(product, colour) {
-    return imageForColour(product, colour);
+  const selectedProduct = () => visibleProducts[selectedIndex] || null;
+
+  function getProductImages(product) {
+    if (!product) return [];
+    const preferred = imageForColour(product, selectedColour);
+    if (!preferred) return [];
+    const rest = product.images.filter((item) => item.src !== preferred.src);
+    return [preferred, ...rest];
+  }
+
+  function animateImageChange() {
+    heroImage.classList.remove("is-changing");
+    void heroImage.offsetWidth;
+    heroImage.classList.add("is-changing");
   }
 
   function renderRail() {
@@ -77,8 +102,7 @@ export function Showroom() {
       activeFilter === "all" || product.category === activeFilter
     );
 
-    itemsRoot.replaceChildren();
-
+    rail.replaceChildren();
     root.querySelectorAll("[data-filter]").forEach((button) => {
       button.setAttribute(
         "aria-pressed",
@@ -86,73 +110,116 @@ export function Showroom() {
       );
     });
 
-    if (!visibleProducts.length) {
-      itemsRoot.innerHTML = '<p class="sn-showroom__empty">New pieces are coming soon.</p>';
-      return;
-    }
+    root.querySelector(".sn-v2__rail-count").textContent =
+      `${visibleProducts.length} PIECES`;
+
+    empty.hidden = visibleProducts.length > 0;
+    stage.hidden = visibleProducts.length === 0;
+    root.querySelector(".sn-v2__rail-heading").hidden = visibleProducts.length === 0;
+    root.querySelector(".sn-v2__rail-window").hidden = visibleProducts.length === 0;
+    root.querySelector(".sn-v2__hint").hidden = visibleProducts.length === 0;
+
+    if (!visibleProducts.length) return;
+
+    if (selectedIndex >= visibleProducts.length) selectedIndex = 0;
 
     visibleProducts.forEach((product, index) => {
-      const colour = product.availableColours[0]?.name || null;
-      const media = productImage(product, colour);
-
-      const button = html(`
-        <button type="button" class="sn-showroom__hanger" aria-label="Explore ${esc(product.name)}">
-          <span class="sn-showroom__hook"></span>
-          <span class="sn-showroom__garment">
+      const media = imageForColour(product, product.availableColours[0]?.name);
+      const item = html(`
+        <button type="button"
+          class="sn-v2__rail-item"
+          data-index="${index}"
+          aria-pressed="${index === selectedIndex}"
+          aria-label="View ${esc(product.name)}">
+          <span class="sn-v2__rail-image">
             ${media
-              ? `<img src="${esc(media.src)}" alt="${esc(product.name)}" loading="lazy">`
-              : `<span class="sn-showroom__placeholder">${esc(product.name)}</span>`}
+              ? `<img src="${esc(media.src)}" alt="" loading="lazy">`
+              : `<span class="sn-v2__rail-placeholder">SN</span>`}
           </span>
-          <span class="sn-showroom__hanger-name">${esc(product.name)}</span>
+          <span class="sn-v2__rail-name">${esc(product.name)}</span>
+          <span class="sn-v2__rail-price">${formatPrice(product.price)}</span>
         </button>
       `);
 
-      button.addEventListener("click", () => openProduct(index));
-      itemsRoot.append(button);
+      item.addEventListener("click", () => selectProduct(index));
+      rail.append(item);
+    });
+
+    renderStage(false);
+  }
+
+  function selectProduct(index) {
+    if (!visibleProducts.length) return;
+    selectedIndex = (index + visibleProducts.length) % visibleProducts.length;
+    selectedColour = selectedProduct().availableColours[0]?.name || null;
+    imageIndex = 0;
+
+    renderRailSelection();
+    renderStage(true);
+  }
+
+  function renderRailSelection() {
+    rail.querySelectorAll("[data-index]").forEach((button) => {
+      const active = Number(button.dataset.index) === selectedIndex;
+      button.setAttribute("aria-pressed", String(active));
+      button.classList.toggle("is-active", active);
+    });
+
+    const activeItem = rail.querySelector(`[data-index="${selectedIndex}"]`);
+    activeItem?.scrollIntoView({
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        ? "auto" : "smooth",
+      block: "nearest",
+      inline: "center"
     });
   }
 
-  function openProduct(index) {
-    selectedProduct = visibleProducts[index];
-    if (!selectedProduct) return;
+  function renderStage(animate) {
+    const product = selectedProduct();
+    if (!product) return;
 
-    selectedColour = selectedProduct.availableColours[0]?.name || null;
-    renderDetail();
+    const images = getProductImages(product);
+    const media = images[imageIndex] || images[0] || null;
 
-    collection.hidden = true;
-    detail.hidden = false;
-    detail.classList.remove("is-entering");
-    void detail.offsetWidth;
-    detail.classList.add("is-entering");
-  }
+    if (animate) animateImageChange();
 
-  function renderDetail() {
-    const product = selectedProduct;
-    const media = productImage(product, selectedColour);
+    heroImage.hidden = !media;
+    imageEmpty.hidden = Boolean(media);
+    if (media) {
+      heroImage.src = media.src;
+      heroImage.alt = media.alt || product.name;
+    } else {
+      heroImage.removeAttribute("src");
+      heroImage.alt = "";
+    }
 
-    image.src = media?.src || "";
-    image.alt = media?.alt || product.name;
-    image.hidden = !media;
+    imageCount.textContent = images.length > 1
+      ? `${imageIndex + 1} / ${images.length}`
+      : "";
 
     name.textContent = product.name;
     price.textContent = formatPrice(product.price);
     description.textContent = product.description || "";
-    category.textContent = product.category === "hijabs" ? "HIJABS" : "ACCESSORIES";
+    category.textContent =
+      product.category === "hijabs" ? "HIJABS" : "ACCESSORIES";
 
     colours.replaceChildren();
 
     if (product.availableColours.length) {
       const label = document.createElement("p");
-      label.className = "sn-showroom__colour-label";
-      label.textContent = "SELECT COLOUR";
+      label.className = "sn-v2__colour-label";
+      label.textContent = "AVAILABLE COLOURS";
       colours.append(label);
 
       product.availableColours.forEach((colour) => {
         const button = document.createElement("button");
         button.type = "button";
-        button.className = "sn-showroom__swatch";
+        button.className = "sn-v2__swatch";
         button.textContent = colour.name;
-        button.setAttribute("aria-pressed", String(colour.name === selectedColour));
+        button.setAttribute(
+          "aria-pressed",
+          String(colour.name === selectedColour)
+        );
 
         if (colour.hex) {
           button.style.setProperty("--swatch-colour", colour.hex);
@@ -160,7 +227,8 @@ export function Showroom() {
 
         button.addEventListener("click", () => {
           selectedColour = colour.name;
-          renderDetail();
+          imageIndex = 0;
+          renderStage(true);
         });
 
         colours.append(button);
@@ -170,39 +238,51 @@ export function Showroom() {
     const inStock = isInStock(product);
     addButton.disabled = !inStock;
     addButton.textContent = inStock ? "ADD TO CART" : "SOLD OUT";
+    stockNote.textContent = inStock ? "Ready to make it yours?" : "Currently unavailable.";
+
+    root.querySelectorAll("[data-step]").forEach((button) => {
+      button.hidden = visibleProducts.length < 2;
+    });
+
+    root.querySelector(".sn-v2__image-frame").classList.toggle(
+      "has-multiple-images", images.length > 1
+    );
+
+    root.querySelector(".sn-v2__image-frame").onclick = null;
+    if (images.length > 1) {
+      root.querySelector(".sn-v2__image-frame").onclick = () => {
+        imageIndex = (imageIndex + 1) % images.length;
+        renderStage(true);
+      };
+    }
   }
 
   function stepProduct(direction) {
-    if (!visibleProducts.length) return;
-    const current = visibleProducts.findIndex((p) => p.id === selectedProduct?.id);
-    const next = (current + direction + visibleProducts.length) % visibleProducts.length;
-    selectedProduct = visibleProducts[next];
-    selectedColour = selectedProduct.availableColours[0]?.name || null;
-    renderDetail();
+    selectProduct(selectedIndex + direction);
   }
 
   root.querySelectorAll("[data-filter]").forEach((button) => {
     button.addEventListener("click", () => {
       activeFilter = button.dataset.filter;
-      collection.hidden = false;
-      detail.hidden = true;
+      selectedIndex = 0;
+      selectedColour = null;
+      imageIndex = 0;
       renderRail();
     });
   });
 
-  root.querySelector(".sn-showroom__back").addEventListener("click", () => {
-    detail.hidden = true;
-    collection.hidden = false;
-  });
-
   root.querySelectorAll("[data-step]").forEach((button) => {
-    button.addEventListener("click", () => stepProduct(Number(button.dataset.step)));
+    button.addEventListener("click", () => {
+      stepProduct(Number(button.dataset.step));
+    });
   });
 
   addButton.addEventListener("click", () => {
-    if (!selectedProduct || !isInStock(selectedProduct)) return;
-    const media = productImage(selectedProduct, selectedColour);
-    addItem(selectedProduct, {
+    const product = selectedProduct();
+    if (!product || !isInStock(product)) return;
+
+    const media = getProductImages(product)[imageIndex] || null;
+    addItem(product, {
       colour: selectedColour,
       quantity: 1,
       image: media?.src || null
@@ -212,11 +292,15 @@ export function Showroom() {
 
   getProducts()
     .then((products) => {
-      allProducts = products;
+      allProducts = products || [];
       renderRail();
     })
     .catch(() => {
-      itemsRoot.innerHTML = '<p class="sn-showroom__empty">We could not load the collection. Please refresh.</p>';
+      empty.hidden = false;
+      empty.textContent = "We couldn't load the collection. Please refresh.";
+      stage.hidden = true;
+      root.querySelector(".sn-v2__rail-heading").hidden = true;
+      root.querySelector(".sn-v2__rail-window").hidden = true;
     });
 
   return root;
