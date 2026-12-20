@@ -4,240 +4,434 @@ import { imageForColour, isInStock } from "../product-model.js";
 import { formatPrice, html, esc } from "../utils.js";
 import { openCart } from "./CartDrawer.js";
 
-const STYLE_ID = "sn-editorial-showroom-styles";
+const STYLE_ID = "sn-future-showroom-css";
+const STYLE_HREF = "/assets/css/showroom-futuristic.css";
 
-function ensureStylesheet() {
-  if (document.getElementById(STYLE_ID)) return;
-  const link = document.createElement("link");
-  link.id = STYLE_ID;
-  link.rel = "stylesheet";
-  link.href = "/assets/css/editorial-showroom.css";
-  document.head.append(link);
+function ensureStyles() {
+  document.body.classList.add("sn-future-theme");
+  if (!document.getElementById(STYLE_ID)) {
+    const link = document.createElement("link");
+    link.id = STYLE_ID;
+    link.rel = "stylesheet";
+    link.href = STYLE_HREF;
+    document.head.append(link);
+  }
 }
 
 export function Showroom() {
-  ensureStylesheet();
-  document.body.classList.add("sn-editorial-theme");
+  ensureStyles();
 
   const root = html(`
-    <section class="sn-editorial" aria-label="ShaZ Nest collection">
-      <header class="sn-editorial__intro">
-        <p class="sn-editorial__eyebrow">THE SHA Z NEST EDIT</p>
-        <h1 class="sn-editorial__headline">Considered pieces.<br><em>Everyday elegance.</em></h1>
-        <p class="sn-editorial__subhead">Discover the pieces chosen to make everyday feel a little more special.</p>
+    <section class="sn-future" aria-label="ShaZ Nest interactive collection">
+      <header class="sn-future__intro">
+        <p class="sn-future__eyebrow">THE SHA Z NEST COLLECTION</p>
+        <h2>Discover your <em>signature.</em></h2>
+        <p class="sn-future__sub">A new way to explore pieces chosen with love.</p>
       </header>
 
-      <div class="sn-editorial__toolbar">
-        <div class="sn-editorial__filters" role="group" aria-label="Filter collection">
-          <button type="button" data-filter="all" aria-pressed="true">All pieces</button>
-          <button type="button" data-filter="hijabs" aria-pressed="false">Hijabs</button>
-          <button type="button" data-filter="accessories" aria-pressed="false">Accessories</button>
+      <nav class="sn-future__filters" aria-label="Choose collection">
+        <button type="button" data-filter="all" aria-pressed="true">All pieces</button>
+        <button type="button" data-filter="hijabs" aria-pressed="false">Hijabs</button>
+        <button type="button" data-filter="accessories" aria-pressed="false">Accessories</button>
+      </nav>
+
+      <div class="sn-future__stage">
+        <div class="sn-future__glow" aria-hidden="true"></div>
+        <div class="sn-future__orbit sn-future__orbit--one" aria-hidden="true"></div>
+        <div class="sn-future__orbit sn-future__orbit--two" aria-hidden="true"></div>
+        <div class="sn-future__cylinder" tabindex="0" role="region"
+          aria-label="Interactive circular product rack. Drag horizontally to rotate.">
+          <div class="sn-future__ring"></div>
         </div>
-        <p class="sn-editorial__count" aria-live="polite"></p>
+        <div class="sn-future__floor" aria-hidden="true"></div>
+        <div class="sn-future__stage-label"><span></span> IMMERSIVE SHOWROOM <span></span></div>
       </div>
 
-      <div class="sn-editorial__feature" aria-live="polite">
-        <div class="sn-editorial__gallery">
-          <div class="sn-editorial__thumbs" aria-label="Product images"></div>
-          <div class="sn-editorial__hero-media">
-            <span class="sn-editorial__image-placeholder" hidden>ShaZ Nest</span>
-            <img class="sn-editorial__hero-image" alt="" fetchpriority="high">
-            <span class="sn-editorial__image-index"></span>
-          </div>
-        </div>
-        <div class="sn-editorial__details">
-          <p class="sn-editorial__category"></p>
-          <h2 class="sn-editorial__product-name">Loading collection</h2>
-          <p class="sn-editorial__price"></p>
-          <p class="sn-editorial__description"></p>
-          <div class="sn-editorial__colour-block" hidden>
-            <p class="sn-editorial__field-label">SELECT COLOUR</p>
-            <div class="sn-editorial__colours"></div>
-          </div>
-          <p class="sn-editorial__stock"></p>
-          <button class="sn-editorial__add" type="button" disabled>ADD TO BAG</button>
-          <p class="sn-editorial__note">A thoughtful find, from our nest to yours.</p>
-          <div class="sn-editorial__product-nav">
-            <button type="button" class="sn-editorial__previous" aria-label="Previous product">← <span>PREVIOUS</span></button>
-            <button type="button" class="sn-editorial__next" aria-label="Next product"><span>NEXT</span> →</button>
-          </div>
-        </div>
+      <div class="sn-future__selection" aria-live="polite">
+        <p class="sn-future__selection-type">OUR COLLECTION</p>
+        <h3 class="sn-future__selection-name">Loading collection</h3>
+        <p class="sn-future__selection-price"></p>
+        <button type="button" class="sn-future__discover">DISCOVER THIS PIECE <span>↗</span></button>
       </div>
 
-      <div class="sn-editorial__more-head">
-        <div><p class="sn-editorial__eyebrow">A CLOSER LOOK</p><h2>Explore the collection</h2></div>
-        <p>Select a piece to view its details.</p>
+      <p class="sn-future__hint">DRAG TO ROTATE · HOVER TO FOCUS · SELECT TO EXPLORE</p>
+      <p class="sn-future__empty" hidden>New pieces are coming soon.</p>
+
+      <div class="sn-future__detail" hidden aria-hidden="true">
+        <button type="button" class="sn-future__backdrop" aria-label="Close product details"></button>
+        <section class="sn-future__panel" role="dialog" aria-modal="true" aria-label="Product details">
+          <button type="button" class="sn-future__close" aria-label="Close product details">×</button>
+          <div class="sn-future__detail-media">
+            <button type="button" class="sn-future__image-arrow sn-future__image-arrow--prev" aria-label="Previous image">‹</button>
+            <img class="sn-future__detail-image" alt="">
+            <div class="sn-future__image-empty" hidden>Image coming soon</div>
+            <button type="button" class="sn-future__image-arrow sn-future__image-arrow--next" aria-label="Next image">›</button>
+            <p class="sn-future__image-count"></p>
+          </div>
+          <div class="sn-future__detail-copy">
+            <p class="sn-future__detail-type"></p>
+            <h2 class="sn-future__detail-name"></h2>
+            <p class="sn-future__detail-price"></p>
+            <p class="sn-future__detail-description"></p>
+            <div class="sn-future__colours"></div>
+            <p class="sn-future__stock"></p>
+            <button type="button" class="sn-future__add">ADD TO CART</button>
+          </div>
+        </section>
       </div>
-      <div class="sn-editorial__products" role="group" aria-label="Products in this collection"></div>
-      <p class="sn-editorial__empty" hidden>New pieces are coming soon. Please check back shortly.</p>
-      <p class="sn-editorial__error" hidden>We couldn't load the collection. Please refresh the page to try again.</p>
     </section>
   `);
 
   const $ = (selector) => root.querySelector(selector);
-  const heroImage = $(".sn-editorial__hero-image");
-  const placeholder = $(".sn-editorial__image-placeholder");
-  const thumbs = $(".sn-editorial__thumbs");
-  const productsEl = $(".sn-editorial__products");
-  const coloursEl = $(".sn-editorial__colours");
-  const colourBlock = $(".sn-editorial__colour-block");
-  const addButton = $(".sn-editorial__add");
+  const cylinder = $(".sn-future__cylinder");
+  const ring = $(".sn-future__ring");
+  const detail = $(".sn-future__detail");
+  const panel = $(".sn-future__panel");
+  const empty = $(".sn-future__empty");
+  const discover = $(".sn-future__discover");
+  const detailImage = $(".sn-future__detail-image");
+  const imageEmpty = $(".sn-future__image-empty");
+  const detailName = $(".sn-future__detail-name");
+  const detailPrice = $(".sn-future__detail-price");
+  const detailType = $(".sn-future__detail-type");
+  const detailDescription = $(".sn-future__detail-description");
+  const coloursNode = $(".sn-future__colours");
+  const stockNode = $(".sn-future__stock");
+  const addButton = $(".sn-future__add");
+  const imageCount = $(".sn-future__image-count");
 
-  let allProducts = [];
-  let visibleProducts = [];
-  let selectedIndex = 0;
+  let products = [];
+  let visible = [];
+  let selected = 0;
   let selectedColour = null;
   let imageIndex = 0;
-  let activeFilter = "all";
+  let filter = "all";
+  let rotation = 0;
+  let radius = 260;
+  let stepAngle = 0;
+  let pointer = null;
+  let detailOpen = false;
+  let previousFocus = null;
+  let suppressClick = false;
+  let settleTimer = 0;
 
-  const currentProduct = () => visibleProducts[selectedIndex] || null;
-  const categoryLabel = (product) => product?.category === "hijabs" ? "HIJABS" : "ACCESSORIES";
-
-  function currentImages(product) {
+  const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const current = () => visible[selected] || null;
+  const productImages = (product) => {
     if (!product) return [];
     const preferred = imageForColour(product, selectedColour);
-    return preferred
-      ? [preferred, ...product.images.filter((image) => image.src !== preferred.src)]
-      : [];
+    return preferred ? [preferred, ...product.images.filter((img) => img.src !== preferred.src)] : [];
+  };
+
+  function calculateGeometry() {
+    const count = Math.max(visible.length, 1);
+    stepAngle = 360 / count;
+    radius = count <= 1 ? 0 : Math.max(245, Math.min(440, count * 34));
+    root.style.setProperty("--sn-ring-radius", `${radius}px`);
+    root.style.setProperty("--sn-ring-angle", `${stepAngle}deg`);
   }
 
-  function renderProducts() {
-    productsEl.replaceChildren();
-    visibleProducts.forEach((product, index) => {
-      const image = imageForColour(product, product.availableColours[0]?.name);
-      const button = html(`
-        <button type="button" class="sn-editorial__product-tile" data-product-index="${index}" aria-pressed="${index === selectedIndex}">
-          <span class="sn-editorial__tile-image">${image ? `<img src="${esc(image.src)}" alt="${esc(image.alt || product.name)}" loading="lazy" decoding="async">` : '<span class="sn-editorial__tile-placeholder">SN</span>'}</span>
-          <span class="sn-editorial__tile-category">${esc(categoryLabel(product))}</span>
-          <span class="sn-editorial__tile-name">${esc(product.name)}</span>
-          <span class="sn-editorial__tile-price">${formatPrice(product.price)}</span>
+  function normaliseRotation(value) {
+    return ((value % 360) + 360) % 360;
+  }
+
+  function nearestIndex(angle) {
+    if (!visible.length) return 0;
+    const positive = normaliseRotation(-angle);
+    return Math.round(positive / stepAngle) % visible.length;
+  }
+
+  function applyRotation(animate = true) {
+    if (!visible.length) return;
+    ring.style.transition = animate && !reducedMotion()
+      ? "transform 850ms cubic-bezier(.16, 1, .3, 1)"
+      : "none";
+    ring.style.transform = `translateZ(${-radius}px) rotateY(${rotation}deg)`;
+    const cards = [...ring.children];
+    cards.forEach((card, index) => {
+      card.classList.toggle("is-front", index === selected);
+      card.setAttribute("aria-pressed", String(index === selected));
+      card.style.zIndex = String(100 + Math.round(Math.cos((index * stepAngle + rotation) * Math.PI / 180) * 50));
+    });
+  }
+
+  function setSelected(index, animate = true) {
+    if (!visible.length) return;
+    selected = ((index % visible.length) + visible.length) % visible.length;
+    selectedColour = visible[selected].availableColours[0]?.name || null;
+    imageIndex = 0;
+    rotation = -selected * stepAngle;
+    applyRotation(animate);
+    renderSelection();
+    if (detailOpen) renderDetail();
+  }
+
+  function renderSelection() {
+    const product = current();
+    if (!product) return;
+    $(".sn-future__selection-name").textContent = product.name;
+    $(".sn-future__selection-price").textContent = formatPrice(product.price);
+    $(".sn-future__selection-type").textContent = product.category === "hijabs" ? "HIJABS" : "ACCESSORIES";
+    cylinder.setAttribute("aria-label", `${product.name}. ${selected + 1} of ${visible.length}. Drag horizontally to rotate.`);
+  }
+
+  function buildRing() {
+    visible = products.filter((product) => filter === "all" || product.category === filter);
+    root.querySelectorAll("[data-filter]").forEach((button) => {
+      button.setAttribute("aria-pressed", String(button.dataset.filter === filter));
+    });
+    empty.hidden = visible.length > 0;
+    cylinder.hidden = visible.length === 0;
+    $(".sn-future__stage").hidden = visible.length === 0;
+    $(".sn-future__selection").hidden = visible.length === 0;
+    $(".sn-future__hint").hidden = visible.length === 0;
+    ring.replaceChildren();
+    if (!visible.length) return;
+
+    selected = Math.min(selected, visible.length - 1);
+    calculateGeometry();
+
+    visible.forEach((product, index) => {
+      const media = imageForColour(product, product.availableColours[0]?.name);
+      const card = html(`
+        <button class="sn-future__item" type="button" data-index="${index}"
+          aria-pressed="false" aria-label="View ${esc(product.name)}">
+          <span class="sn-future__item-frame">
+            ${media
+              ? `<img src="${esc(media.src)}" alt="${esc(media.alt || product.name)}" draggable="false" loading="${index < 8 ? "eager" : "lazy"}">`
+              : `<span class="sn-future__item-placeholder">ShaZ Nest</span>`}
+          </span>
+          <span class="sn-future__item-name">${esc(product.name)}</span>
+          <span class="sn-future__item-price">${formatPrice(product.price)}</span>
         </button>
       `);
-      button.addEventListener("click", () => selectProduct(index, true));
-      productsEl.append(button);
-    });
-    $(".sn-editorial__count").textContent = `${visibleProducts.length} ${visibleProducts.length === 1 ? "PIECE" : "PIECES"}`;
-  }
-
-  function renderGallery() {
-    const images = currentImages(currentProduct());
-    const media = images[imageIndex] || images[0] || null;
-    heroImage.hidden = !media;
-    placeholder.hidden = Boolean(media);
-    if (media) {
-      heroImage.src = media.src;
-      heroImage.alt = media.alt || currentProduct()?.name || "ShaZ Nest product";
-    } else {
-      heroImage.removeAttribute("src");
-      heroImage.alt = "";
-    }
-    $(".sn-editorial__image-index").textContent = images.length > 1 ? `${imageIndex + 1} / ${images.length}` : "";
-    thumbs.replaceChildren();
-    images.forEach((image, index) => {
-      const button = html(`<button type="button" class="sn-editorial__thumb" aria-label="View image ${index + 1}" aria-pressed="${index === imageIndex}"><img src="${esc(image.src)}" alt="" loading="lazy"></button>`);
-      button.addEventListener("click", () => {
-        imageIndex = index;
-        renderGallery();
+      card.style.transform = `rotateY(${index * stepAngle}deg) translateZ(${radius}px)`;
+      card.addEventListener("pointerenter", (event) => {
+        if (event.pointerType === "mouse" && !pointer && !detailOpen) setSelected(index);
       });
-      thumbs.append(button);
-    });
-  }
-
-  function renderColours(product) {
-    coloursEl.replaceChildren();
-    colourBlock.hidden = !product.availableColours.length;
-    product.availableColours.forEach((colour) => {
-      const button = html(`<button type="button" class="sn-editorial__swatch" aria-pressed="${colour.name === selectedColour}" title="${esc(colour.name)}"><span></span><small>${esc(colour.name)}</small></button>`);
-      if (colour.hex) button.querySelector("span").style.backgroundColor = colour.hex;
-      else button.querySelector("span").classList.add("is-unavailable");
-      button.addEventListener("click", () => {
-        selectedColour = colour.name;
-        imageIndex = 0;
-        renderGallery();
-        renderColours(product);
+      card.addEventListener("focus", () => setSelected(index));
+      card.addEventListener("click", () => {
+        if (suppressClick) { suppressClick = false; return; }
+        setSelected(index);
+        openDetail();
       });
-      coloursEl.append(button);
+      ring.append(card);
     });
+
+    rotation = -selected * stepAngle;
+    applyRotation(false);
+    renderSelection();
   }
 
-  function renderFeature() {
-    const product = currentProduct();
+  function renderDetail() {
+    const product = current();
     if (!product) return;
-    $(".sn-editorial__category").textContent = categoryLabel(product);
-    $(".sn-editorial__product-name").textContent = product.name;
-    $(".sn-editorial__price").textContent = formatPrice(product.price);
-    $(".sn-editorial__description").textContent = product.description || "A considered addition to your everyday collection.";
-    const inStock = isInStock(product);
-    $(".sn-editorial__stock").textContent = inStock ? "AVAILABLE NOW" : "CURRENTLY SOLD OUT";
-    addButton.disabled = !inStock;
-    addButton.textContent = inStock ? "ADD TO BAG" : "SOLD OUT";
-    $(".sn-editorial__previous").disabled = selectedIndex <= 0;
-    $(".sn-editorial__next").disabled = selectedIndex >= visibleProducts.length - 1;
-    renderGallery();
-    renderColours(product);
-    productsEl.querySelectorAll("[data-product-index]").forEach((tile, index) => {
-      tile.setAttribute("aria-pressed", String(index === selectedIndex));
+    const images = productImages(product);
+    const media = images[imageIndex] || images[0] || null;
+    detailImage.hidden = !media;
+    imageEmpty.hidden = Boolean(media);
+    if (media) {
+      detailImage.src = media.src;
+      detailImage.alt = media.alt || product.name;
+    } else {
+      detailImage.removeAttribute("src");
+      detailImage.alt = "";
+    }
+    imageCount.textContent = images.length > 1 ? `${imageIndex + 1} / ${images.length}` : "";
+    root.querySelectorAll(".sn-future__image-arrow").forEach((button) => {
+      button.hidden = images.length < 2;
+    });
+    detailName.textContent = product.name;
+    detailPrice.textContent = formatPrice(product.price);
+    detailType.textContent = product.category === "hijabs" ? "HIJABS" : "ACCESSORIES";
+    detailDescription.textContent = product.description || "";
+    coloursNode.replaceChildren();
+
+    if (product.availableColours.length) {
+      const label = document.createElement("p");
+      label.className = "sn-future__colour-label";
+      label.textContent = "AVAILABLE COLOURS";
+      coloursNode.append(label);
+      product.availableColours.forEach((colour) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "sn-future__colour";
+        button.textContent = colour.name;
+        button.setAttribute("aria-pressed", String(colour.name === selectedColour));
+        if (colour.hex) button.style.setProperty("--sn-swatch", colour.hex);
+        button.addEventListener("click", () => {
+          selectedColour = colour.name;
+          imageIndex = 0;
+          renderDetail();
+        });
+        coloursNode.append(button);
+      });
+    }
+
+    const available = isInStock(product);
+    addButton.disabled = !available;
+    addButton.textContent = available ? "ADD TO CART" : "SOLD OUT";
+    stockNode.textContent = available ? "Ready to make it yours?" : "Currently unavailable.";
+  }
+
+  function openDetail() {
+    if (!current() || detailOpen) return;
+    previousFocus = document.activeElement;
+    detailOpen = true;
+    renderDetail();
+    detail.hidden = false;
+    detail.setAttribute("aria-hidden", "false");
+    document.body.classList.add("no-scroll");
+    requestAnimationFrame(() => {
+      detail.classList.add("is-open");
+      $(".sn-future__close").focus();
     });
   }
 
-  function selectProduct(index, scrollIntoView = false) {
-    if (!visibleProducts.length) return;
-    selectedIndex = Math.max(0, Math.min(visibleProducts.length - 1, index));
-    const product = currentProduct();
-    selectedColour = product.availableColours[0]?.name || null;
-    imageIndex = 0;
-    renderFeature();
-    if (scrollIntoView && window.matchMedia("(max-width: 760px)").matches) {
-      root.querySelector(".sn-editorial__feature").scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
-    }
+  function closeDetail() {
+    if (!detailOpen) return;
+    detailOpen = false;
+    detail.classList.remove("is-open");
+    detail.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("no-scroll");
+    window.setTimeout(() => {
+      if (!detailOpen) detail.hidden = true;
+    }, reducedMotion() ? 0 : 520);
+    previousFocus?.focus?.();
   }
 
-  function buildCollection() {
-    visibleProducts = allProducts.filter((product) => activeFilter === "all" || product.category === activeFilter);
-    root.querySelectorAll("[data-filter]").forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.filter === activeFilter)));
-    $(".sn-editorial__empty").hidden = visibleProducts.length > 0;
-    $(".sn-editorial__feature").hidden = visibleProducts.length === 0;
-    $(".sn-editorial__more-head").hidden = visibleProducts.length === 0;
-    productsEl.hidden = visibleProducts.length === 0;
-    if (!visibleProducts.length) {
-      productsEl.replaceChildren();
-      $(".sn-editorial__count").textContent = "0 PIECES";
-      return;
-    }
-    selectedIndex = Math.min(selectedIndex, visibleProducts.length - 1);
-    renderProducts();
-    renderFeature();
+  function changeImage(direction) {
+    const images = productImages(current());
+    if (images.length < 2) return;
+    imageIndex = (imageIndex + direction + images.length) % images.length;
+    renderDetail();
   }
+
+  function snapToNearest() {
+    if (!visible.length) return;
+    const index = nearestIndex(rotation);
+    setSelected(index, true);
+  }
+
+  cylinder.addEventListener("pointerdown", (event) => {
+    if (detailOpen || !visible.length || (event.pointerType === "mouse" && event.button !== 0)) return;
+    pointer = {
+      id: event.pointerId,
+      x: event.clientX,
+      y: event.clientY,
+      startRotation: rotation,
+      lastX: event.clientX,
+      lastTime: performance.now(),
+      velocity: 0,
+      moved: false
+    };
+    cylinder.setPointerCapture(event.pointerId);
+    ring.style.transition = "none";
+  });
+
+  cylinder.addEventListener("pointermove", (event) => {
+    if (!pointer || pointer.id !== event.pointerId) return;
+    const dx = event.clientX - pointer.x;
+    const dy = event.clientY - pointer.y;
+    if (Math.abs(dx) > 6 || Math.abs(dy) > 6) pointer.moved = true;
+    const now = performance.now();
+    const dt = Math.max(1, now - pointer.lastTime);
+    pointer.velocity = (event.clientX - pointer.lastX) / dt;
+    pointer.lastX = event.clientX;
+    pointer.lastTime = now;
+
+    if (Math.abs(dy) > Math.abs(dx) * 1.2 && Math.abs(dy) > 65) return;
+    rotation = pointer.startRotation + dx / Math.max(radius, 220) * (180 / Math.PI);
+    ring.style.transform = `translateZ(${-radius}px) rotateY(${rotation}deg)`;
+  });
+
+  function finishPointer(event) {
+    if (!pointer || pointer.id !== event.pointerId) return;
+    const dx = event.clientX - pointer.x;
+    const dy = event.clientY - pointer.y;
+    const wasMoved = pointer.moved;
+    const velocity = pointer.velocity;
+    pointer = null;
+
+    if (wasMoved) suppressClick = true;
+
+    if (event.pointerType !== "mouse" && dy < -70 && Math.abs(dy) > Math.abs(dx) * 1.15) {
+      openDetail();
+    } else {
+      const momentum = Math.max(-32, Math.min(32, velocity * 520));
+      rotation += momentum;
+      snapToNearest();
+    }
+
+    if (wasMoved) window.setTimeout(() => { suppressClick = false; }, 220);
+  }
+
+  cylinder.addEventListener("pointerup", finishPointer);
+  cylinder.addEventListener("pointercancel", (event) => {
+    if (!pointer || pointer.id !== event.pointerId) return;
+    pointer = null;
+    snapToNearest();
+  });
+
+  cylinder.addEventListener("keydown", (event) => {
+    if (event.key === "ArrowRight") { event.preventDefault(); setSelected(selected + 1); }
+    if (event.key === "ArrowLeft") { event.preventDefault(); setSelected(selected - 1); }
+    if (event.key === "Enter" || event.key === " ") { event.preventDefault(); openDetail(); }
+  });
 
   root.querySelectorAll("[data-filter]").forEach((button) => {
     button.addEventListener("click", () => {
-      activeFilter = button.dataset.filter;
-      selectedIndex = 0;
-      buildCollection();
+      filter = button.dataset.filter;
+      selected = 0;
+      selectedColour = null;
+      imageIndex = 0;
+      buildRing();
     });
   });
 
-  $(".sn-editorial__previous").addEventListener("click", () => selectProduct(selectedIndex - 1));
-  $(".sn-editorial__next").addEventListener("click", () => selectProduct(selectedIndex + 1));
+  discover.addEventListener("click", openDetail);
+  $(".sn-future__close").addEventListener("click", closeDetail);
+  $(".sn-future__backdrop").addEventListener("click", closeDetail);
+  $(".sn-future__image-arrow--prev").addEventListener("click", () => changeImage(-1));
+  $(".sn-future__image-arrow--next").addEventListener("click", () => changeImage(1));
+  detail.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") closeDetail();
+    if (event.key === "ArrowLeft") changeImage(-1);
+    if (event.key === "ArrowRight") changeImage(1);
+  });
 
   addButton.addEventListener("click", () => {
-    const product = currentProduct();
+    const product = current();
     if (!product || !isInStock(product)) return;
-    const image = currentImages(product)[imageIndex] || null;
-    addItem(product, { colour: selectedColour, quantity: 1, image: image?.src || null });
+    const media = productImages(product)[imageIndex] || null;
+    addItem(product, { colour: selectedColour, quantity: 1, image: media?.src || null });
+    closeDetail();
     openCart();
   });
 
+  window.addEventListener("resize", () => {
+    if (!visible.length || pointer || detailOpen) return;
+    calculateGeometry();
+    visible.forEach((_, index) => {
+      const card = ring.children[index];
+      if (card) card.style.transform = `rotateY(${index * stepAngle}deg) translateZ(${radius}px)`;
+    });
+    applyRotation(false);
+  });
+
   getProducts()
-    .then((products) => {
-      allProducts = (products || []).filter((product) => product.active !== false);
-      buildCollection();
+    .then((list) => {
+      products = (list || []).filter((product) =>
+        product.active !== false && ["hijabs", "accessories"].includes(product.category)
+      );
+      buildRing();
     })
     .catch(() => {
-      $(".sn-editorial__error").hidden = false;
-      $(".sn-editorial__feature").hidden = true;
-      $(".sn-editorial__toolbar").hidden = true;
-      $(".sn-editorial__more-head").hidden = true;
+      empty.hidden = false;
+      empty.textContent = "We couldn't load the collection. Please refresh.";
+      $(".sn-future__stage").hidden = true;
+      $(".sn-future__selection").hidden = true;
+      $(".sn-future__hint").hidden = true;
     });
 
   return root;
