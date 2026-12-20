@@ -168,7 +168,9 @@ export function Showroom() {
       card.classList.toggle("is-selected", focused);
       card.setAttribute("aria-pressed", String(focused));
 
-      card.style.setProperty("--rack-distance", distance);
+      
+card.style.setProperty("--rack-distance", distance);
+card.style.setProperty("--rack-y", `${absolute * 7}px`);
       card.style.setProperty(
         "--rack-scale",
         String(Math.max(.68, 1 - absolute * .075))
